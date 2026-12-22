@@ -168,6 +168,11 @@ details p { margin: 0.4rem 0 0; color: #3a3a3a; }
 .topic-links { font-size: 0.92rem; margin-bottom: 0.5rem; }
 .topic-links a { margin-right: 1.2rem; }
 
+/* "Best" view: hidden by default; when #best is targeted, it shows and the topic lists hide */
+#best:not(:target) { display: none; }
+#best:target ~ section { display: none; }
+.writing:has(#best:target) .topic-links a[href="#best"] { color: var(--text); text-decoration: underline; }
+
 .writing h2 { scroll-margin-top: 1.5rem; }
 
 /* ---------- Footer ---------- */
